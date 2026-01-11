@@ -1,0 +1,680 @@
+/* ==========================================================================
+   MODERN REVIEW HUB - ISOLATED LIGHT THEME (400+ LINES)
+   ========================================================================== */
+
+/* IMPORTANT: 
+   Wrap your entire HTML content in <div class="modern-reviewhub-page">...</div> 
+   to ensure the specificity overrides the home.css styles.
+*/
+
+.modern-reviewhub-page {
+    /* --- CORE VARIABLE OVERRIDES --- */
+    --color-primary: #1e88e5;
+    --color-primary-dark: #1565c0;
+    --color-primary-light: #e3f2fd;
+    --color-secondary: #ffb300;
+    --color-secondary-dark: #ffa000;
+    --color-accent: #00bcd4;
+    --color-success: #43a047;
+    --color-danger: #e53935;
+    --color-warning: #fb8c00;
+    
+    /* Forced Light Theme Neutral Colors */
+    --color-text-dark: #263238 !important; 
+    --color-text-main: #37474f !important;
+    --color-text-secondary: #78909c !important;
+    --color-text-muted: #94a3b8 !important;
+    
+    /* Forced Light Theme Backgrounds */
+    --color-background: #f8fafc !important;
+    --card-background: #ffffff !important;
+    --input-background: #ffffff !important;
+    --border-color: #e2e8f0 !important;
+    --divider-color: #f1f5f9 !important;
+    
+    /* UI Elements */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    --border-radius-sm: 6px;
+    --border-radius: 12px;
+    --border-radius-lg: 20px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* --- PAGE ROOT STYLES --- */
+    background-color: var(--color-background) !important;
+    color: var(--color-text-main) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- RESET & SCROLLBAR --- */
+.modern-reviewhub-page *,
+.modern-reviewhub-page *::before,
+.modern-reviewhub-page *::after {
+    box-sizing: border-box;
+    border-color: var(--border-color);
+}
+
+.modern-reviewhub-page ::-webkit-scrollbar {
+    width: 8px;
+}
+.modern-reviewhub-page ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+.modern-reviewhub-page ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+.modern-reviewhub-page ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* --- UTILITY CLASSES --- */
+.modern-reviewhub-page .icon-sm { width: 16px; height: 16px; margin-right: 0.5rem; vertical-align: middle; }
+.modern-reviewhub-page .icon-md { width: 24px; height: 24px; margin-right: 0.75rem; }
+.modern-reviewhub-page .color-blue { color: var(--color-primary) !important; }
+.modern-reviewhub-page .color-orange { color: var(--color-secondary) !important; }
+.modern-reviewhub-page .color-green { color: var(--color-success) !important; }
+.modern-reviewhub-page .text-bold { font-weight: 700; }
+.modern-reviewhub-page .hidden { display: none; }
+
+/* --- ANIMATIONS --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- HEADER SECTION --- */
+.modern-reviewhub-page .modern-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeIn 0.8s ease-out;
+    margin-right: 400px;
+}
+
+.modern-reviewhub-page .header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.modern-reviewhub-page .header-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--color-text-dark) !important;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+
+.modern-reviewhub-page .back-btn-modern {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--card-background) !important;
+    color: var(--color-text-secondary) !important;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.modern-reviewhub-page .back-btn-modern:hover {
+    background-color: var(--color-primary-light) !important;
+    color: var(--color-primary) !important;
+    border-color: var(--color-primary);
+    transform: translateX(-3px);
+}
+
+/* --- SECTION TITLES --- */
+.modern-reviewhub-page .section-title-full { 
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--color-text-dark) !important;
+    padding-top: 1rem;
+}
+
+.modern-reviewhub-page .section-title-alt {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 1.5rem 0;
+    color: var(--color-text-dark) !important;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--divider-color) !important;
+    display: flex;
+    align-items: center;
+}
+
+/* --- DASHBOARD GRID SYSTEM --- */
+.modern-reviewhub-page .dashboard-layout {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 320px 1fr;
+    flex-grow: 1;
+    align-items: start;
+}
+
+.modern-reviewhub-page .dashboard-main-content {
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.6s ease-out;
+}
+
+/* --- PROFILE SIDEBAR --- */
+.modern-reviewhub-page .modern-profile-card {
+    background-color: var(--card-background) !important;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: sticky;
+    top: 2rem;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.modern-reviewhub-page .user-avatar-modern {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--color-primary-light);
+    box-shadow: 0 0 0 4px white, var(--shadow-md);
+    margin-bottom: 1.5rem;
+    transition: var(--transition);
+}
+
+.modern-reviewhub-page .user-avatar-modern:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+.modern-reviewhub-page .profile-header-modern h2 {
+    margin: 0.5rem 0 0.25rem 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark) !important;
+}
+
+.modern-reviewhub-page .user-email {
+    margin: 0 0 2rem 0;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary) !important;
+    font-weight: 500;
+}
+
+/* Exam Preference Display */
+.modern-reviewhub-page .exam-pref-display-modern {
+    background-color: var(--color-primary-light) !important;
+    padding: 1.25rem;
+    border-radius: var(--border-radius);
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.modern-reviewhub-page .exam-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-primary) !important;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.modern-reviewhub-page .exam-value {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-primary-dark) !important;
+    margin: 0;
+}
+
+/* Edit Mode Form */
+.modern-reviewhub-page .exam-pref-edit-modern {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.modern-reviewhub-page .exam-pref-edit-modern label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-main) !important;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.modern-reviewhub-page .exam-pref-edit-modern select {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: var(--border-radius-sm);
+    border: 2px solid var(--divider-color) !important;
+    background-color: var(--input-background) !important;
+    color: var(--color-text-dark) !important;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.modern-reviewhub-page .exam-pref-edit-modern select:focus {
+    outline: none;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* --- STATS DASHBOARD --- */
+.modern-reviewhub-page .stat-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    height: 200px;
+    margin-bottom: 2.5rem;
+}
+
+.modern-reviewhub-page .modern-stat-card {
+    background-color: var(--card-background) !important;
+    padding: 1.75rem; 
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm); 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    min-height: 140px; 
+    transition: var(--transition);
+    border: 1px solid var(--divider-color) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.modern-reviewhub-page .modern-stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background-color: transparent;
+}
+
+.modern-reviewhub-page .modern-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg); 
+}
+
+.modern-reviewhub-page .stat-card-primary::after { background-color: var(--color-primary); }
+.modern-reviewhub-page .stat-card-secondary::after { background-color: var(--color-secondary); }
+.modern-reviewhub-page .stat-card-success::after { background-color: var(--color-success); }
+
+.modern-reviewhub-page .modern-stat-card h4 { 
+    font-size: 0.85rem; 
+    font-weight: 700; 
+    text-transform: uppercase;
+    color: var(--color-text-secondary) !important; 
+    margin: 0 0 0.5rem 0; 
+    letter-spacing: 0.05em;
+}
+
+.modern-reviewhub-page .stat-number { 
+    font-size: 2.5rem; 
+    font-weight: 800; 
+    line-height: 1;
+    color: var(--color-text-dark) !important;
+    margin: 0.5rem 0;
+}
+
+.modern-reviewhub-page .stat-trend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* --- TOPIC CARDS --- */
+.modern-reviewhub-page .modern-topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.modern-reviewhub-page .topic-card-modern {
+    background-color: var(--card-background) !important;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--divider-color) !important;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 200px;
+}
+
+.modern-reviewhub-page .topic-card-modern:hover {
+    transform: translateY(-8px); 
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-primary-light) !important;
+}
+
+.modern-reviewhub-page .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.modern-reviewhub-page .topic-card-modern h4 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-text-dark) !important;
+    line-height: 1.3;
+}
+
+.modern-reviewhub-page .topic-progress-badge {
+    background-color: #fff8e1 !important;
+    color: #f57f17 !important;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+    border: 1px solid #ffecb3;
+}
+
+.modern-reviewhub-page .topic-description-modern {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary) !important;
+    margin: 0.5rem 0 1.5rem 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 3rem;
+}
+
+/* Progress Bar Components */
+.modern-reviewhub-page .progress-container {
+    margin-top: auto;
+}
+
+.modern-reviewhub-page .progress-label-wrap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted) !important;
+    margin-bottom: 0.5rem;
+}
+
+.modern-reviewhub-page .progress-bar-shell {
+    width: 100%;
+    height: 8px;
+    background-color: var(--divider-color) !important;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modern-reviewhub-page .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent)) !important;
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- ADD TOPIC CARD --- */
+.modern-reviewhub-page .add-topic-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px dashed var(--divider-color) !important;
+    background-color: #fafafa !important;
+    color: var(--color-text-muted) !important;
+    min-height: 220px;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.modern-reviewhub-page .add-topic-card:hover {
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
+    background-color: var(--color-primary-light) !important;
+}
+
+.modern-reviewhub-page .add-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+/* --- BUTTON SYSTEM --- */
+.modern-reviewhub-page .btn-base {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.modern-reviewhub-page .edit-btn {
+    background-color: var(--color-accent) !important;
+    color: white !important;
+    width: 100%;
+}
+.modern-reviewhub-page .edit-btn:hover { background-color: #00acc1 !important; transform: translateY(-2px); }
+
+.modern-reviewhub-page .save-btn {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+}
+.modern-reviewhub-page .save-btn:hover { background-color: var(--color-primary-dark) !important; }
+
+.modern-reviewhub-page .cancel-btn {
+    background-color: #f1f5f9 !important;
+    color: #64748b !important;
+}
+.modern-reviewhub-page .cancel-btn:hover { background-color: #e2e8f0 !important; }
+
+.modern-reviewhub-page .logout-btn-modern {
+    background: transparent !important;
+    color: var(--color-danger) !important;
+    font-weight: 700;
+    margin-top: 2rem;
+    border: 1px solid transparent;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+}
+.modern-reviewhub-page .logout-btn-modern:hover {
+    background-color: #fff1f2 !important;
+    border-color: #fecaca;
+}
+
+.modern-reviewhub-page .action-buttons-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+/* --- LOGIN VIEW --- */
+.modern-reviewhub-page .login-wrapper {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.modern-reviewhub-page .login-section-modern {
+    background-color: var(--card-background) !important;
+    padding: 3.5rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid var(--divider-color) !important;
+    animation: slideUp 0.8s ease;
+}
+
+.modern-reviewhub-page .login-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+}
+
+.modern-reviewhub-page .login-section-modern h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-text-dark) !important;
+}
+
+.modern-reviewhub-page .login-btn-modern {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 100%;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 14px rgba(30, 136, 229, 0.4);
+}
+
+/* --- TOPIC DETAIL VIEW --- */
+.modern-reviewhub-page .topic-detail-view {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.modern-reviewhub-page .topic-content-card {
+    background-color: var(--card-background) !important;
+    padding: 3rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--divider-color) !important;
+}
+
+.modern-reviewhub-page .topic-meta {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--divider-color) !important;
+}
+
+.modern-reviewhub-page .meta-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.modern-reviewhub-page .meta-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text-muted) !important;
+}
+
+.modern-reviewhub-page .meta-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-dark) !important;
+}
+
+.modern-reviewhub-page .main-action-btn {
+    background-color: var(--color-success) !important;
+    color: white !important;
+    padding: 1rem 2.5rem;
+    border-radius: var(--border-radius);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 2rem;
+    box-shadow: 0 4px 14px rgba(67, 160, 71, 0.3);
+}
+
+.modern-reviewhub-page .main-action-btn:hover {
+    background-color: #388e3c !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(67, 160, 71, 0.4);
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+    .modern-reviewhub-page .dashboard-layout { 
+        grid-template-columns: 1fr; 
+    }
+    .modern-reviewhub-page .modern-profile-card { 
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .modern-reviewhub-page {
+        padding: 1rem;
+    }
+    .modern-reviewhub-page .header-title {
+        font-size: 1.75rem;
+    }
+    .modern-reviewhub-page .stat-cards-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .modern-reviewhub-page .stat-cards-container {
+        grid-template-columns: 1fr;
+    }
+    .modern-reviewhub-page .modern-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .modern-reviewhub-page .action-buttons-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- MISC OVERRIDES (LAST RESORT) --- */
+.modern-reviewhub-page b, 
+.modern-reviewhub-page strong {
+    color: var(--color-text-dark) !important;
+}
+
+.modern-reviewhub-page p {
+    color: var(--color-text-main) !important;
+}
+
+.modern-reviewhub-page input, 
+.modern-reviewhub-page textarea {
+    background-color: white !important;
+    color: black !important;
+}

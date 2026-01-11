@@ -1,0 +1,319 @@
+/* AdminUser.css */
+
+/* 1. Add a wrapper or ensure the card has clear separation */
+.admin-user-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    
+    /* Use margin-top to push it away from the Page Title seen in your photo */
+    margin: 40px auto; 
+    
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    
+    /* Ensure it stays above background elements but below fixed navbars */
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* 2. Fix the Table Header to stay inside the card when scrolling */
+  .admin-user-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #fafafa; /* Must have a background to hide rows passing under */
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 600;
+  }
+  
+  /* 3. Improve Header Layout for the Search and Title */
+  .admin-header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    background-color: #ffffff;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* This prevents the card header from being transparent */
+    position: relative;
+    z-index: 11;
+  }
+    
+  .header-title h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+  
+  .header-title p {
+    margin: 4px 0 0 0;
+    font-size: 0.85rem;
+    color: #666;
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    color: #999;
+    font-size: 0.9rem;
+  }
+  
+  .search-container input {
+    padding: 10px 12px 10px 38px;
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    width: 280px;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  
+  .search-container input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+  
+  /* Sortable Headers */
+  .sortable-th {
+    cursor: pointer;
+    transition: background 0.2s ease;
+    user-select: none;
+    white-space: nowrap;
+  }
+  
+  .sortable-th:hover {
+    background-color: #fafafa !important;
+    color: #6366f1 !important;
+  }
+  
+  .sortable-th svg {
+    margin-left: 8px;
+    font-size: 0.8rem;
+    vertical-align: middle;
+  }
+  
+  /* Loading State Pill */
+  .loader-pill {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    animation: pulse 1.5s infinite;
+  }
+  
+  /* Error Banner */
+  .admin-error-banner {
+    margin: 16px 24px;
+    padding: 12px 16px;
+    background: #fff1f0;
+    border: 1px solid #ffa39e;
+    color: #cf1322;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  
+  /* Table Layout */
+  .table-responsive {
+    overflow-x: auto;
+    /* Ensures the table doesn't break the layout when the sidebar is open */
+    width: 100%;
+  }
+  
+  .admin-user-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+  }
+  
+  .admin-user-table th {
+    background-color: #fafafa;
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: 600;
+  }
+  
+  .admin-user-table td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f6f6f6;
+    vertical-align: middle;
+    color: #444;
+  }
+  
+  .admin-user-table tbody tr:hover {
+    background-color: #fcfcfc;
+  }
+  
+  /* User Identity Cell */
+  .user-info-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .user-avatar {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #6366f1 0%, #4338ca 100%);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  
+  .user-details {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .user-email {
+    font-weight: 600;
+    color: #1a1a1a;
+    font-size: 0.95rem;
+  }
+  
+  .user-id {
+    font-size: 0.75rem;
+    color: #999;
+    font-family: monospace;
+  }
+  
+  /* Status/Role Badges */
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 120px; /* Ensures consistent width */
+  }
+  
+  .role-badge.admin {
+    background: #eef2ff;
+    color: #4f46e5;
+    border: 1px solid #e0e7ff;
+  }
+  
+  .role-badge.user {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+  }
+  
+  .dot {
+    font-size: 6px;
+  }
+  
+  /* Date Styling */
+  .date-text {
+    font-size: 0.85rem;
+    color: #666;
+  }
+  
+  /* Action Buttons */
+  .admin-actions {
+    text-align: right;
+    white-space: nowrap;
+  }
+  
+  .action-btn {
+    padding: 8px;
+    margin-left: 6px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #777;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .action-btn.shield:hover:not(:disabled) {
+    background: #e0f2fe;
+    color: #0284c7;
+    border-color: #bae6fd;
+    transform: translateY(-1px);
+  }
+  
+  .action-btn.trash:hover:not(:disabled) {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+    transform: translateY(-1px);
+  }
+  
+  /* Empty State */
+  .admin-user-empty {
+    text-align: center;
+    color: #999;
+    padding: 60px 0 !important;
+    font-style: italic;
+  }
+  
+  /* Animations */
+  @keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.98); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    .admin-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .search-container input {
+      width: 100%;
+    }
+    
+    .header-actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }

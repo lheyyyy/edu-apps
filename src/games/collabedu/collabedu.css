@@ -1,0 +1,828 @@
+/* =========================================================
+ * FINAL INTEGRATED CSS - UPDATED CREATE BUTTON COLOR
+ * (BACK BUTTON ALIGNMENT FIX + DASHBOARD SCROLL LOCK)
+ * ========================================================= */
+
+/* ======================================
+ * 1. GLOBAL PAGE STYLE & VARIABLES
+ * ====================================== */
+ /* =========================================================
+ * COLLABEDU - STICKY LIGHT THEME (STRICT DARK-MODE OVERRIDE)
+ * ========================================================= */
+
+/* 1. GLOBAL SCOPE & VARIABLES */
+.collabedu-page {
+  /* Forced Light Variables */
+  --primary-blue: #1a73e8 !important;
+  --primary-hover: #1565c0 !important;
+  --secondary-green: #2ecc71 !important;
+  --green-hover: #27ae60 !important;
+  --background-light: #f9f9ff !important;
+  --card-background: #ffffff !important;
+  --border-color: #e8e8e8 !important;
+  --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  --text-dark: #202124 !important;
+  --text-grey: #5f6368 !important;
+  --task-completed: #2ecc71 !important;
+  --task-due-soon: #ffc107 !important;
+  --task-default: #1a73e8 !important; 
+  --task-background: #f8f9fc !important;
+  --file-background: #f0f4ff !important;
+  --file-border-color: #a0c3ff !important;
+
+  /* Layout Reset */
+  width: 100% !important;
+  height: 100vh !important;
+  overflow: hidden !important; /* Locks main page scroll */
+  padding: 30px 20px !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  background: linear-gradient(to bottom, #ffffff 0%, #f9f9ff 100%) !important;
+  font-family: 'Inter', sans-serif !important;
+  display: flex !important;
+  flex-direction: column !important;
+  color: #202124 !important;
+}
+
+/* UPDATED: Locked height and disabled outer scroll */
+.collabedu-page {
+  width: 100%;
+  height: 100vh; /* Locked to viewport height */
+  overflow: hidden; /* DISABLE MAIN PAGE SCROLL */
+  padding: 30px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, #ffffff 0%, var(--background-light) 100%);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column; /* Stack header and content */
+}
+
+/* --- NEW: Container for Back Buttons --- */
+.page-header-controls {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-shrink: 0; /* Keep header from shrinking */
+}
+
+/* Back button: Clean, white, bordered style */
+.back-btn {
+  background: var(--card-background);
+  color: var(--text-dark);
+  padding: 8px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: inline-block;
+}
+
+.back-btn:hover {
+  background: #fcfcfc;
+}
+
+/* Headings */
+h2 {
+  font-size: 1.6em; 
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  text-align: left; 
+}
+h3 {
+  font-size: 1.1em;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+h4 {
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--primary-blue);
+  margin-top: 0;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* Inputs/Buttons Base */
+input[type="text"], input[type="email"], input[type="file"], .chat-input-area input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+input:focus, .chat-input-area input:focus {
+  border-color: var(--primary-blue);
+  outline: none;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+  font-size: 0.9em;
+  color: white;
+}
+button:active {
+  transform: translateY(1px);
+}
+
+/* ======================================
+* 2. GROUP LIST VIEW (TWO-COLUMN LAYOUT)
+* ====================================== */
+
+.groups-container {
+  max-width: 900px;
+  margin: 30px auto; 
+  padding: 0; 
+  overflow-y: auto; /* Allows this specific section to scroll if it's visible */
+}
+
+/* Main Grid for 1:2 layout */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr; 
+  gap: 50px; 
+  align-items: start;
+}
+
+/* --- LEFT COLUMN: PROFILE CARD (IMPROVED UI) --- */
+.collab-left-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.collab-profile-card {
+  background: var(--card-background);
+  border-radius: 20px; /* Softer corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Modern soft shadow */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 30px 0; /* Padding handled by internal spacing */
+  overflow: hidden; /* Clips the background header */
+  transition: transform 0.3s ease;
+  border: 1px solid var(--border-color);
+}
+
+/* Subtle accent header background inside the card */
+.collab-profile-card::before {
+  content: "";
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+  margin-bottom: -60px; /* Pulls the avatar up onto the colored area */
+}
+
+.collab-profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.collab-user-initial-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffffff; 
+  color: var(--primary-blue); 
+  font-size: 3.5em; 
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border: 4px solid #ffffff; /* Clean white ring */
+  transition: all 0.3s ease;
+}
+
+/* Updated User Details Layout */
+.collab-user-details {
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  margin-top: 15px;
+  gap: 4px;
+}
+
+.collab-user-name {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.collab-user-email {
+  font-size: 0.95em;
+  font-weight: 500;
+  color: var(--text-grey);
+  margin-bottom: 10px;
+}
+
+/* Improved UID Style: Turned into a "Badge" */
+.collab-user-uid {
+  font-size: 0.75em;
+  font-family: 'Monaco', 'Consolas', monospace;
+  background: #f1f3f4;
+  color: #5f6368;
+  padding: 4px 10px;
+  border-radius: 100px;
+  display: inline-block;
+  align-self: center;
+  border: 1px solid #e0e0e0;
+}
+
+/* If you have a real image avatar */
+.collab-user-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+.collab-user-uid-row {
+  font-size: 12px;   /* try 11–13px */
+  opacity: 0.8; 
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.collab-copy-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.collab-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.collab-copy-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* --- RIGHT COLUMN: CREATE GROUP & GROUP LIST --- */
+.right-column-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.create-group-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  font-size: 1.15em;
+  font-weight: 700;
+  box-shadow: 0 6px 15px rgba(26, 115, 232, 0.3);
+  margin-bottom: 20px;
+}
+
+.create-group-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.group-list-title {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 20px; 
+  text-align: left;
+  width: 100%;
+}
+
+.create-group-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+.create-group-controls input[type="text"] {
+  flex-grow: 1;
+  padding: 12px;
+}
+
+.create-group-controls button {
+  padding: 12px 25px;
+  font-size: 1em;
+  font-weight: 700;
+  background: var(--primary-blue);
+  color: white;
+  flex-shrink: 0;
+}
+.create-group-controls button:hover {
+  background: var(--primary-hover);
+}
+
+.groups-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+  width: 100%; 
+}
+
+.group-card-screenshot {
+  background: var(--card-background);
+  padding: 18px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+
+.groups-list > .group-card-screenshot:first-child {
+  border: 1px solid var(--primary-blue);
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.1);
+}
+
+.group-card-screenshot:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.group-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.group-members-icon {
+  font-size: 1.6em;
+  color: var(--text-grey); 
+  margin-right: 15px;
+}
+
+.group-details-text {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.group-card-name {
+  font-size: 1.15em;
+  font-weight: 500; 
+  color: var(--text-dark);
+}
+
+.group-card-count {
+  font-size: 0.9em;
+  color: var(--text-grey);
+}
+
+.group-card-menu {
+  font-size: 1.5em; 
+  color: var(--text-grey);
+  margin-left: 10px;
+}
+
+/* ======================================
+* 3. DASHBOARD/PANEL STYLES
+* ====================================== */
+
+.group-dashboard-layout {
+  margin-top: 15px;
+  grid-template-columns: 250px 1fr 320px;
+  gap: 20px;
+  display: grid; 
+  flex: 1; /* UPDATED: Dashboard fills remaining screen height */
+  min-height: 0; /* UPDATED: Required for nested scrolls */
+}
+
+/* Panel Base Style */
+.group-left-panel, 
+.group-middle-panel, 
+.group-right-panel {
+  background: var(--card-background);
+  padding: 15px; 
+  border-radius: 16px;
+  box-shadow: var(--shadow-light);
+  display: flex; 
+  flex-direction: column;
+  overflow-y: auto; /* Internal scrolling allowed */
+  height: 100%; /* Fill grid space */
+}
+
+/* LEFT PANEL (Members, Invite & Info) */
+.group-left-panel {
+  gap: 15px; 
+  position: relative; 
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0; 
+  font-size: 0.95em;
+  border-radius: 6px;
+  transition: background 0.1s;
+}
+.member-item:hover {
+  background: #f9f9f9;
+}
+
+.member-avatar {
+  width: 36px; 
+  height: 36px;
+  background: var(--file-background); 
+  border-radius: 50%;
+  border: 2px solid var(--primary-blue);
+  display: block;
+  object-fit: cover; 
+}
+
+.member-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.invite-section {
+  margin-top: auto; 
+  flex-shrink: 0; 
+  padding-top: 15px;
+  border-top: 1px solid #eee; 
+  width: 100%;
+}
+
+.invite-section button {
+  background: var(--primary-blue);
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 121, 255, 0.3); 
+}
+.invite-section button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 8px rgba(0, 121, 255, 0.5);
+}
+
+/* MODAL POP-UP STYLES */
+.invite-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6); 
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.invite-panel-popup {
+  padding: 30px; padding-top: 50px; 
+  border-radius: 16px; 
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3); 
+  max-width: 400px; 
+  gap: 20px;
+  position: relative; 
+  background: white;
+}
+
+.invite-panel-popup h4 {
+  color: #1a1a1a; border-bottom: none; padding-bottom: 0;
+}
+
+.invite-panel-popup button {
+  background: var(--secondary-green);
+  margin-top: 10px;
+}
+
+.invite-panel-popup .close-btn {
+  position: absolute; top: 10px; right: 10px; 
+  display: block; width: 30px; height: 30px;
+  line-height: 28px; text-align: center; 
+  background: none; border: none; font-size: 1.5em;
+  cursor: pointer; color: #999; z-index: 1001; 
+}
+
+.invite-content-wrapper {
+  padding: 0; display: flex; flex-direction: column; gap: 15px; width: 100%; 
+}
+.invite-panel-popup input, .invite-panel-popup button {
+  width: 100%; box-sizing: border-box;
+}
+
+/* MIDDLE PANEL (Tasks + File Upload) */
+.group-middle-panel {
+  gap: 30px; 
+}
+
+.tasks-section h3 { 
+  display: flex; justify-content: space-between; align-items: center; border-bottom: none;
+}
+.tasks-section button { 
+  background: var(--primary-blue); padding: 8px 15px; border-radius: 8px; font-size: 0.9em;
+}
+.tasks-list-container { 
+  display: flex; flex-direction: column; gap: 15px; margin-top: 10px;
+}
+
+.task-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+  background: var(--task-background); padding: 15px; border-radius: 10px; 
+  border-left: 6px solid var(--task-default); 
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08); 
+  transition: transform 0.1s;
+}
+.task-card:hover { transform: translateY(-1px); }
+
+.task-card.completed { border-left-color: var(--task-completed); background: #e6f6e6; }
+.task-card.due-soon { border-left-color: var(--task-due-soon); background: #fff8e1; }
+
+.task-card h4 {
+  margin: 0; font-size: 1.1em; font-weight: 700; color: #333; 
+  border-bottom: none; padding-bottom: 0;
+}
+
+.task-card .task-action-btn { 
+  margin-top: 10px; padding: 6px 12px; font-size: 0.85em;
+  background: var(--secondary-green); color: white; border-radius: 6px;
+}
+/* ======================================
+* FIXED SIDE-BY-SIDE FILE UPLOAD
+* ====================================== */
+.file-upload-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--file-border-color);
+  border-radius: 12px;
+  background: var(--file-background);
+}
+
+/* Container holds label + upload button side-by-side */
+.file-upload-controls {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Hide native input */
+#file-upload-input {
+  display: none;
+}
+
+/* ===============================
+   Choose File Button
+   =============================== */
+.file-upload-section label {
+  flex: 1;
+  max-width: 180px;
+  padding: 10px;
+  background: #ffffff;
+  color: var(--primary-blue);
+  border: 1px solid var(--primary-blue);
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-upload-section label:hover {
+  background: #f0f7ff;
+}
+
+/* ===============================
+   Upload Button (NORMAL)
+   =============================== */
+.upload-btn {
+  flex: 1;
+  max-width: 180px;
+  padding: 10px;
+  background: var(--primary-blue);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+  position: relative;
+}
+
+.upload-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* ===============================
+   Upload Button (DISABLED)
+   =============================== */
+.upload-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* ===============================
+   Uploading Animation
+   =============================== */
+.upload-btn.uploading {
+  pointer-events: none;
+}
+
+/* Spinner */
+.upload-btn.uploading::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top: 3px solid #fff;
+  border-radius: 50%;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: upload-spin 0.8s linear infinite;
+}
+
+@keyframes upload-spin {
+  to {
+    transform: rotate(360deg) translateY(-50%);
+  }
+}
+
+/* ===============================
+   Uploaded File List
+   =============================== */
+.uploaded-files-list {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.uploaded-files-list ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  text-align: left;
+}
+
+.uploaded-files-list li a {
+  color: #5d5fef;
+  text-decoration: none;
+  font-size: 0.9em;
+}
+/* ===============================
+   Disable Choose File
+   =============================== */
+   .disabled-label {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+  
+  /* ===============================
+     Progress Bar
+     =============================== */
+  /* Progress bar always below buttons */
+.upload-progress {
+  width: 100%;
+  max-width: 360px;
+  height: 6px;
+  background: #e6e6e6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.upload-progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #5d5fef, #7f82ff);
+  transition: width 0.25s ease;
+}
+
+  
+  /* ===============================
+     Success Checkmark Animation
+     =============================== */
+  .upload-btn.success {
+    background: #4caf50;
+    color: #fff;
+  }
+  
+  .upload-btn.success::after {
+    content: "✔";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    animation: pop-check 0.4s ease forwards;
+  }
+  
+  @keyframes pop-check {
+    to {
+      transform: translateY(-50%) scale(1);
+    }
+  }
+  
+/* RIGHT PANEL (CHAT) */
+.group-right-panel {
+  display: flex; flex-direction: column; justify-content: flex-start;
+  box-sizing: border-box; background: var(--card-background);
+  padding: 10px; border-radius: 16px; box-shadow: var(--shadow-light);
+}
+
+.chat-section {
+  display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
+}
+
+.chat-box {
+  display: flex; flex-direction: column; flex-grow: 1; 
+  border: 1px solid var(--border-color); border-radius: 10px;
+  overflow: hidden; background: var(--card-background); height: 100%; min-height: 0; 
+}
+
+.chat-messages {
+  flex: 1; padding: 15px; overflow-y: auto;
+  min-height: 0; background: #eef1f6; scroll-behavior: smooth;
+}
+
+.chat-message {
+  margin-bottom: 12px; padding: 10px 15px; border-radius: 15px; 
+  max-width: 80%; line-height: 1.5; font-size: 0.95em;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1); 
+}
+
+.message-other { background: var(--card-background); margin-right: auto; border-top-left-radius: 4px; text-align: left; }
+.message-self { background: var(--primary-blue); color: white; margin-left: auto; text-align: left; border-top-right-radius: 4px; }
+
+.chat-input-area {
+  display: flex; gap: 10px; padding: 5px 10px; border-top: 1px solid #ddd;
+  background: var(--card-background); flex-shrink: 0; align-items: center; 
+}
+
+.chat-input-area input { flex: 1; padding: 8px; border-radius: 20px; border: 1px solid #ddd; height: 38px; }
+
+.chat-input-area button {
+  background: var(--primary-blue); width: 40px; height: 40px;
+  padding: 0; border-radius: 50%; font-size: 1.2em; 
+  display: flex; justify-content: center; align-items: center;
+  transform: rotate(-45deg); 
+}
+
+.delete-group-btn {
+  background: #e74c3c; color: white; font-size: 0.9em;
+  padding: 8px 15px; border-radius: 8px; display: block; width: 100%;
+}
+
+.group-header {
+  position: relative; display: flex; align-items: center; padding: 10px 20px; flex-shrink: 0;
+}
+.group-header .back-btn { z-index: 2; }
+.group-name-header { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 1.5rem; font-weight: 600; }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+  .group-dashboard-layout { grid-template-columns: 200px 1fr 300px; }
+}
+@media (max-width: 1050px) {
+  .collabedu-page { height: auto; overflow: auto; } /* Re-enable on small screens */
+  .group-dashboard-layout { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 15px; }
+  .group-right-panel, .group-left-panel, .group-middle-panel { height: 400px; }
+  .group-right-panel { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  .group-dashboard-layout { grid-template-columns: 1fr; }
+  .group-middle-panel { order: 2; height: 350px; }
+  .group-right-panel { order: 1; height: 350px; }
+  .group-left-panel { height: 350px; }
+}

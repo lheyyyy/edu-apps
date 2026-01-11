@@ -1,0 +1,231 @@
+/* src/components/AdminSubscription.css */
+
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+  }
+  
+  .admin-subscription-container {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    max-width: 1200px;
+    margin: 20px auto;
+  }
+  
+  /* Header & Search Bar */
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .header-text h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .header-text p {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  
+  .search-container {
+    position: relative;
+    flex: 1;
+    max-width: 400px;
+  }
+  
+  .admin-search-input {
+    width: 100%;
+    padding: 12px 40px 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background-color: var(--bg-light);
+  }
+  
+  .admin-search-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  }
+  
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  
+  /* Controls Row */
+  .admin-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .admin-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-light);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  
+  .tab-btn {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+  }
+  
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+  
+  .admin-welcome-tag {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  
+  /* TABLE STYLING - FIXING THE CLUMPING */
+  .table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+  
+  .admin-requests-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .admin-requests-table th {
+    background: var(--bg-light);
+    text-align: left;
+    padding: 15px;
+    border-bottom: 2px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .admin-requests-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+  }
+  
+  /* STACKING FIX: Name and Email */
+  .user-info-stack, 
+  .plan-info-stack, 
+  .date-cell {
+    display: flex;
+    flex-direction: column; /* This forces vertical stacking */
+    gap: 2px;
+  }
+  
+  .user-name-primary, .plan-name-label {
+    font-weight: 600;
+    color: var(--text-main);
+    display: block; /* Ensures it takes full width of row */
+  }
+  
+  .user-email-secondary, .plan-price-label, .time-subtext {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: block;
+  }
+  
+  .plan-name-label {
+    color: var(--primary);
+    text-transform: capitalize;
+  }
+  
+  .ref-code {
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: #475569;
+  }
+  
+  /* Action Buttons */
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .btn-approve { background: var(--success); color: white; }
+  .btn-deny { background: var(--danger); color: white; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+  /* Status Badges */
+  .badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
+  
+  .badge-approved { background: #dcfce7; color: #166534; }
+  .badge-denied { background: #fee2e2; color: #991b1b; }
+  .badge-pending { background: #fef9c3; color: #854d0e; }
+  
+  /* Loading State */
+  .content-loading {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  
+  /* Empty State */
+  .empty-state {
+    padding: 50px;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--bg-light);
+    border-radius: 8px;
+  }
